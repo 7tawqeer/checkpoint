@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>CheckPoint</title>
+<meta name="description" content="A rolling, always-synced-to-today tracker for subjects, courses and daily habits. No calendar to dig through — just today, and what's next." />
+
+<meta property="og:title" content="checkpoint — a rolling log for study &amp; habits" />
+<meta property="og:description" content="A rolling, always-synced-to-today tracker for subjects, courses and daily habits." />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="icons/og-image.png" />
+<meta property="og:site_name" content="checkpoint" />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="checkpoint — a rolling log for study &amp; habits" />
+<meta name="twitter:description" content="A rolling, always-synced-to-today tracker for subjects, courses and daily habits." />
+<meta name="twitter:image" content="icons/og-image.png" />
+
+<meta name="theme-color" content="#eaf6fb" />
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <a href="#" class="brand" id="brand-link">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="24" height="24">
+        <defs>
+          <linearGradient id="checkpoint-logo-grad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#5eead4"/>
+            <stop offset="50%" stop-color="#22d3ee"/>
+            <stop offset="100%" stop-color="#2563eb"/>
+          </linearGradient>
+        </defs>
+        <g fill="url(#checkpoint-logo-grad)">
+          <ellipse cx="12" cy="6.6" rx="3.6" ry="5.4"/>
+          <ellipse cx="12" cy="6.6" rx="3.6" ry="5.4" transform="rotate(120 12 12)"/>
+          <ellipse cx="12" cy="6.6" rx="3.6" ry="5.4" transform="rotate(240 12 12)"/>
+        </g>
+      </svg>
+    </span>
+    check<span class="brand-accent">point</span><span class="cursor" aria-hidden="true">_</span>
+  </a>
+
+  <div class="topbar-search">
+    <input type="search" id="subject-search" placeholder="Find a subject or category…" aria-label="Find a subject or category" autocomplete="off" />
+  </div>
+
+  <div class="topbar-actions">
+    <button id="export-btn" class="icon-circle" type="button" title="Export backup" aria-label="Export backup">
+      <svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button id="import-btn" class="icon-circle" type="button" title="Import backup" aria-label="Import backup">
+      <svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 21V9m0 0-4 4m4-4 4 4M5 5h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <input type="file" id="import-file" accept="application/json" hidden />
+    <button id="theme-toggle" class="icon-circle" type="button" title="Switch theme" aria-label="Switch theme">
+      <svg viewBox="0 0 24 24" width="17" height="17"><path d="M12 2a10 10 0 1 0 9.8 12c0-.3-.4-.5-.6-.3A7.5 7.5 0 1 1 12.3 2.6c.3-.2.1-.6-.2-.6Z" fill="currentColor"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main" class="main" tabindex="-1"></main>
+
+<footer class="signature">
+  <span class="sig-accent">◆</span> designed &amp; built by <strong>tawqeer</strong> · checkpoint <span id="sig-year">2026</span>
+</footer>
+
+<div id="toast-root" class="toast-root" aria-live="polite" aria-atomic="true"></div>
+
+<!-- Dialogs -->
+<dialog id="dialog-category" class="dlg">
+  <form method="dialog" class="dlg-form" id="form-category">
+    <h2 id="dlg-category-title">New category</h2>
+    <label class="field">
+      <span>Category name</span>
+      <input type="text" id="input-category-name" maxlength="40" required placeholder="e.g. Academics" />
+    </label>
+    <div class="dlg-actions">
+      <button type="button" class="btn ghost" data-close>Cancel</button>
+      <button type="submit" class="btn primary" id="btn-category-save">Add category</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dialog-subject" class="dlg">
+  <form method="dialog" class="dlg-form" id="form-subject">
+    <h2 id="dlg-subject-title">New subject</h2>
+    <label class="field">
+      <span>Subject name</span>
+      <input type="text" id="input-subject-name" maxlength="40" required placeholder="e.g. Linux Fundamentals" />
+    </label>
+    <fieldset class="field type-fieldset">
+      <legend>What are you tracking?</legend>
+      <label class="radio-row">
+        <input type="radio" name="subject-type" value="check" checked />
+        <span>Tick off each day <em>(done / not done)</em></span>
+      </label>
+      <label class="radio-row">
+        <input type="radio" name="subject-type" value="number" />
+        <span>A number each day <em>(hours, glasses, pages…)</em></span>
+      </label>
+    </fieldset>
+    <div class="two-col" id="number-fields" hidden>
+      <label class="field">
+        <span>Unit label <em>(optional)</em></span>
+        <input type="text" id="input-subject-unit" maxlength="12" placeholder="e.g. hrs" />
+      </label>
+      <label class="field">
+        <span>Typical max <em>(for the fill bar)</em></span>
+        <input type="number" id="input-subject-max" min="1" step="any" placeholder="e.g. 8" />
+      </label>
+    </div>
+    <div class="dlg-actions">
+      <button type="button" class="btn ghost" data-close>Cancel</button>
+      <button type="submit" class="btn primary" id="btn-subject-save">Add subject</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dialog-confirm" class="dlg">
+  <form method="dialog" class="dlg-form">
+    <h2 id="confirm-title">Remove this?</h2>
+    <p id="confirm-body" class="dlg-body"></p>
+    <div class="dlg-actions">
+      <button type="button" class="btn ghost" data-close>Cancel</button>
+      <button type="button" class="btn danger" id="btn-confirm-yes">Remove</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>

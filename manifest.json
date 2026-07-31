@@ -1,0 +1,17 @@
+{
+  "name": "checkpoint — a rolling log for study & habits",
+  "short_name": "checkpoint",
+  "description": "A rolling, always-synced-to-today tracker for subjects, courses and daily habits.",
+  "id": "/",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#eaf6fb",
+  "theme_color": "#eaf6fb",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
