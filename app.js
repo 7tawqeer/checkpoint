@@ -16,8 +16,8 @@
     light: { color: "#eaf6fb", label: "light" },
   };
   const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-  const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-  const MONTHS_SHORT = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  const MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
   /* ---------------------------------------------------------------------
      State
@@ -59,9 +59,9 @@
           sub("Python", "check"),
         ]),
         cat("Add-ons", [
-          sub("TryHackMe: Pre Security", "check"),
+          sub("TryHackMe", "check"),
           sub("Linux Fundamentals", "check"),
-          sub("Maths Foundations for Programming", "check"),
+          sub("Communication", "check"),
         ]),
         cat("Prayers", [
           sub("Fajr", "check"),
@@ -454,7 +454,7 @@
 
     const addBtn = document.createElement("button");
     addBtn.type = "button"; addBtn.className = "chip-btn";
-    addBtn.innerHTML = `<span aria-hidden="true">+</span> Subject`;
+    addBtn.innerHTML = `<span aria-hidden="true">+</span> Add`;
     addBtn.addEventListener("click", () => openSubjectDialog(cat.id));
 
     const renameBtn = iconButton("✎", "Rename " + cat.name, () => openRenameCategory(cat.id));
@@ -464,7 +464,7 @@
     section.appendChild(topline);
 
     if (subjects.length === 0) {
-      section.appendChild(emptyState(null, `No subjects in ${cat.name} yet.`, "Add subject", () => openSubjectDialog(cat.id)));
+      section.appendChild(emptyState(null, `No subjects in ${cat.name} yet.`, "Add item", () => openSubjectDialog(cat.id)));
       return section;
     }
 
@@ -719,8 +719,8 @@
   const numberFields = document.getElementById("number-fields");
   function openSubjectDialog(catId) {
     subjectDialogMode = { catId, editing: null };
-    document.getElementById("dlg-subject-title").textContent = "New subject";
-    document.getElementById("btn-subject-save").textContent = "Add subject";
+    document.getElementById("dlg-subject-title").textContent = "New item";
+    document.getElementById("btn-subject-save").textContent = "Add item";
     document.getElementById("input-subject-name").value = "";
     document.getElementById("input-subject-unit").value = "";
     document.getElementById("input-subject-max").value = "";
@@ -733,7 +733,7 @@
     const sub = findSubject(catId, subId);
     if (!sub) return;
     subjectDialogMode = { catId, editing: subId };
-    document.getElementById("dlg-subject-title").textContent = "Rename subject";
+    document.getElementById("dlg-subject-title").textContent = "Rename item";
     document.getElementById("btn-subject-save").textContent = "Save";
     document.getElementById("input-subject-name").value = sub.name;
     document.getElementById("input-subject-unit").value = sub.unit || "";
@@ -772,7 +772,7 @@
     if (!cat) return;
     document.getElementById("confirm-title").textContent = "Remove category?";
     document.getElementById("confirm-body").textContent =
-      `"${cat.name}" and its ${cat.subjects.length} subject${cat.subjects.length === 1 ? "" : "s"} will be removed, along with their history. This can't be undone.`;
+      `"${cat.name}" and its ${cat.subjects.length} items${cat.subjects.length === 1 ? "" : "s"} will be removed, along with their history. This can't be undone.`;
     dlgConfirm.showModal();
     const yesBtn = document.getElementById("btn-confirm-yes");
     const handler = () => {
@@ -789,7 +789,7 @@
   function confirmDeleteSubject(catId, subId) {
     const sub = findSubject(catId, subId);
     if (!sub) return;
-    document.getElementById("confirm-title").textContent = "Remove subject?";
+    document.getElementById("confirm-title").textContent = "Remove item?";
     document.getElementById("confirm-body").textContent = `"${sub.name}" and its history will be removed. This can't be undone.`;
     dlgConfirm.showModal();
     const yesBtn = document.getElementById("btn-confirm-yes");
@@ -915,7 +915,7 @@
             }
           });
         });
-      }).catch(() => {});
+      }).catch(() => { });
     });
 
     let refreshing = false;
